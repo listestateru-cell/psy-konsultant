@@ -171,6 +171,12 @@
   #mobile-nav button.on, #mobile-nav button[aria-expanded=true] { color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--card)); font-weight: 650; }
   #mobile-nav button.on::before { content: ''; position: absolute; top: 3px; height: 2px; width: 16px; border-radius: 8px; background: currentColor; }
   #mobile-nav button:active { background: var(--soft); }
+  /* Долгое нажатие на вкладку на iOS 26 выделяло подпись («Ещё») и вешало лупу поверх меню,
+     а следующий тап уходил на снятие выделения. WebKit понимает только -webkit-user-select. */
+  #mobile-nav, #mobile-nav *, .mobile-audio-toggle, .mobile-audio-toggle *,
+  .mobile-more-panel [data-mobile-tab], .mobile-more-panel [data-mobile-tab] * {
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
   #mobile-more:not([hidden]) {
     position: fixed; display: flex; align-items: flex-end; inset: 0; z-index: 40;
     background: var(--mobile-scrim); overscroll-behavior: contain;

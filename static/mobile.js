@@ -264,6 +264,23 @@
     refresh();
   });
   document.addEventListener('focusout', () => { refresh(); setTimeout(refresh, 180); });
+  // Выделение внутри меню и плеера снимается сразу. Пока оно висит, iOS держит ручки и лупу
+  // поверх экрана, а первый тап по вкладке уходит на снятие выделения. Подписи в меню
+  // выделять незачем, текст лекций и ответы это не трогает.
+  function chromeHolds(node) {
+    if (!node) return false;
+    const target = node.nodeType === 1 ? node : node.parentNode;
+    return [nav, more, document.getElementById('audio-dock')?.querySelector('.mobile-audio-toggle')]
+      .some(part => !!part && !!target && part.contains(target));
+  }
+  function clearChromeSelection() {
+    const selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
+    if (!selection || !selection.rangeCount || selection.isCollapsed) return;
+    if (chromeHolds(selection.anchorNode) || chromeHolds(selection.focusNode)) selection.removeAllRanges();
+  }
+  document.addEventListener('selectionchange', clearChromeSelection);
+  window.addEventListener('pageshow', clearChromeSelection);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) clearChromeSelection(); });
   window.addEventListener('psuhope:slideaway', refresh);
   window.addEventListener('resize', refresh, {passive: true});
   window.addEventListener('orientationchange', refresh, {passive: true});
