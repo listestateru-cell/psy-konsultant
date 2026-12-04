@@ -307,7 +307,9 @@ function show(restoring=false){
  $('v-study').innerHTML=h;
  document.querySelectorAll('#act [data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
  if($('rev')){$('rev').onclick=reveal;$('chk').onclick=check}
- reviewPersist();if(typeof reviewSyncDraw==='function')reviewSyncDraw();if(S.pending){lock();reviewRender(S)}else if(typeof cardVoiceDraw==='function'){cardVoiceDraw();cardVoiceRestore()}if(typeof window!=='undefined')window.PSUHSlideAway?.refresh?.()}
+ // Карточка перерисована из сохранённого состояния после «Показать ответ» без своего текста: пустое выключенное поле выглядело
+ // рабочим, а самооценка и «Дальше» уезжали под плеер и меню. После перезапуска человек тыкал в поле и не мог ничего ввести.
+ reviewPersist();if(typeof reviewSyncDraw==='function')reviewSyncDraw();if(S.pending){lock();if(S.pending.kind==='reveal'&&!S.pending.answer&&$('card-composer'))$('card-composer').hidden=true;reviewRender(S)}else if(typeof cardVoiceDraw==='function'){cardVoiceDraw();cardVoiceRestore()}if(typeof window!=='undefined')window.PSUHSlideAway?.refresh?.()}
 function answerHtml(c){let t=`<p><b>Ответ:</b> ${e(c.answer)}</p>`;
  if(c.explanation)t+=`<p>💡 ${e(c.explanation)}</p>`; if(c.mnemonic)t+=`<p>🧠 Запоминалка: ${e(c.mnemonic)}</p>`;
  if(c.slide&&c.slide_side=='answer')t+=`<img class="slide" crossorigin="anonymous" src="${slideUrl(c)}" alt="Слайд ${c.slide}" loading="lazy">`; return t}
