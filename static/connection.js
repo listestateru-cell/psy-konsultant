@@ -8,7 +8,7 @@
   const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
   const accountKey = 'fukushu.launch.key.v1';
   const endpointKey = 'fukushu.endpoint.v1';
-  const serverOrigins = new Set(['https://fukushu.78-17-185-232.sslip.io']);
+  const serverOrigins = new Set(['https://fukushu.185-244-48-82.sslip.io']);
   const gatewayStatuses = new Set([502, 503, 504, 530]);
   const validKey = value => /^[A-Za-z0-9_-]{8,128}$/.test(value || '');
   const isInstalled = () => navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)')?.matches === true;
